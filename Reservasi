@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Reservasi Wisata Borobudur</title> 
+  <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="password"], input[type="search"], 
+        input[type="date"], input[type="time"], input[type="number"], 
+        input[type="url"], select, input[type="file"] {
+            width: 100%; padding: 8px; box-sizing: border-box;
+        }
+        .radio-group, .checkbox-group { margin-top: 5px; }
+        .radio-group label, .checkbox-group label { display: inline; font-weight: normal; margin-right: 15px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+    </style> 
+ </head> 
+ <body> 
+  <div class="container"> 
+   <h2>Form Reservasi Borobudur</h2> 
+   <form action="#" method="post" enctype="multipart/form-data"> 
+    <input type="hidden" name="id_partner" value="PARTNER_12345"> 
+    <input type="hidden" name="tracker_code" value="BORO_PROMO_2026"> 
+    <div class="form-group"> <label for="pin">PIN Akses Tiket (6 Digit):</label> 
+     <input type="password" id="pin" name="pin" maxlength="6" minlength="6" required placeholder="Contoh: 123456"> 
+    </div> 
+    <div class="form-group"> <label for="destinasi">Destinasi:</label> 
+     <input type="search" id="destinasi" name="destinasi" value="Borobudur" readonly> 
+    </div> 
+    <div class="form-group"> <label for="lokasi">Lokasi Penjemputan:</label> <select id="lokasi" name="lokasi" required> <option value="">-- Pilih Lokasi --</option> <option value="jogja-airport">Bandara YIA - Yogyakarta</option> <option value="hotel-magelang">Hotel Area Magelang</option> <option value="stasiun-tugu">Stasiun Tugu</option> </select> 
+    </div> 
+    <div class="form-group"> <label for="tanggal">Tanggal Keberangkatan:</label> 
+     <input type="date" id="tanggal" name="tanggal" required> 
+    </div> 
+    <div class="form-group"> <label for="jam">Jam Kumpul:</label> 
+     <input type="time" id="jam" name="jam" required> 
+    </div> 
+    <div class="form-group"> <label for="pax">Jumlah Peserta (1 - 20):</label> 
+     <input type="number" id="pax" name="pax" min="1" max="20" required> 
+    </div> 
+    <div class="form-group"> <label for="social_url">Link Profil Media Sosial:</label> 
+     <input type="url" id="social_url" name="social_url" placeholder="https://instagram.com/username"> 
+    </div> 
+    <div class="form-group"> <label for="warna_kaos">Warna Seragam Kaos Grup:</label> 
+     <input type="color" id="warna_kaos" name="warna_kaos" value="#ff0000"> 
+    </div> 
+    <div class="form-group"> <label>Metode Pembayaran:</label> 
+     <div class="radio-group"> 
+      <input type="radio" id="full" name="payment" value="full" required> <label for="full">Full Payment</label> 
+      <input type="radio" id="dp" name="payment" value="dp"> <label for="dp">DP 50%</label> 
+     </div> 
+    </div> 
+    <div class="form-group"> <label>Fasilitas Ekstra:</label> 
+     <div class="checkbox-group"> 
+      <input type="checkbox" id="asuransi" name="extra[]" value="asuransi"> <label for="asuransi">Asuransi Perjalanan</label>
+      <br> 
+      <input type="checkbox" id="kamera" name="extra[]" value="kamera"> <label for="kamera">Penyewaan Kamera</label>
+      <br> 
+      <input type="checkbox" id="dinner" name="extra[]" value="dinner"> <label for="dinner">Makan Malam Romantis</label> 
+     </div> 
+    </div> 
+    <div class="form-group"> <label for="legalitas">Upload Scan KTP/Paspor (Untuk Asuransi):</label> 
+     <input type="file" id="legalitas" name="legalitas" accept=".jpg,.jpeg,.png,.pdf" required> 
+    </div> <button type="submit">Reservasi Sekarang</button> 
+   </form> 
+  </div> 
+ </body>
+</html>
